@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World — моя перша сторінка</title>
+    <style>
+        :root {
+            --bg: #0f1419;
+            --card: #1a2129;
+            --text: #e6e6e6;
+            --muted: #9aa5b1;
+            --accent: #4ade80;
+            --accent-2: #38bdf8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 48px 16px 24px;
+        }
+
+        /* Кругла аватарка */
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.35);
+            margin-bottom: 16px;
+            transition: transform 0.3s;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05) rotate(-3deg);
+        }
+
+        h1 {
+            font-family: "Courier New", monospace;
+            font-size: 2.6rem;
+            margin: 0;
+            color: var(--accent);
+        }
+
+        /* Мерехтливий курсор, як у терміналі */
+        h1::after {
+            content: "_";
+            animation: blink 1s steps(1) infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-family: "Courier New", monospace;
+        }
+
+        nav {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        nav a {
+            display: inline-block;
+            padding: 10px 20px;
+            border: 2px solid var(--accent-2);
+            border-radius: 8px;
+            color: var(--accent-2);
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        nav a:hover {
+            background: var(--accent-2);
+            color: var(--bg);
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 16px 48px;
+        }
+
+        section {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border-left: 4px solid var(--accent);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: var(--accent-2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #2c3640;
+            text-align: left;
+        }
+
+        th {
+            background: #24303b;
+            color: var(--accent);
+        }
+
+        tr:hover td {
+            background: #222b34;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong { color: var(--accent); }
+        em { color: var(--muted); }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            padding-bottom: 32px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Аватарка -->
+        <img class="avatar" src="avatar.jpg" alt="Аватарка: усміхнений рудий пес породи сіба-іну">
+
+        <!-- Заголовок сторінки -->
+        <h1>Hello, World!</h1>
+        <p class="subtitle">console.log("Привіт! Це моя перша вебсторінка");</p>
+    </header>
+
+    <!-- Навігаційне посилання -->
+    <nav>
+        <a href="https://github.com/rupexxxx" target="_blank" rel="noopener noreferrer">Мій GitHub-профіль →</a>
+    </nav>
+
+    <main>
+
+        <!-- Абзац про себе -->
+        <section>
+            <h2>Про мене</h2>
+            <p>
+                Привіт! Мене звати <strong>Букін Олексій</strong>, я студент Національного технічного університету "Харківський політехнічний інститут". Я початківець у сфері IT. Зараз я активно вивчаю основи веб-розробки, роблю перші кроки в HTML та вчуся працювати з GitHub, завантажуючи туди свої перші проєкти. Ця сторінка — мій старт у розробці, моя власна «Hello, World!» карта у світ коду.
+            </p>
+        </section>
+
+        <!-- Таблиця -->
+        <section>
+            <h2>Мій розклад</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Дисципліна</th>
+                        <th>Викладач</th>
+                        <th>Рік навчання</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Комп'ютерно-інтегровані технологічні комплекси</td>
+                        <td>Ходирєв Г. П.</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Електротехніка</td>
+                        <td>Крюкова Н. В.</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Теорія і технологія термічної обробки</td>
+                        <td>Касьяненко І. В.</td>
+                        <td>2</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Невпорядкований список -->
+        <section>
+            <h2>Улюблені ігри</h2>
+            <ul>
+                <li><strong>Counter-Strike 2</strong> — <em>командний шутер про протистояння терористів і спецназу.</em></li>
+                <li><strong>S.T.A.L.K.E.R. 2: Heart of Chornobyl</strong> — <em>атмосферне виживання в Зоні відчуження.</em></li>
+                <li><strong>Deadlock</strong> — <em>динамічний командний MOBA-шутер від третьої особи.</em></li>
+                <li><strong>Valheim</strong> — <em>суворе виживання та будівництво у світі вікінгів.</em></li>
+            </ul>
+        </section>
+
+        <!-- Впорядкований список -->
+        <section>
+            <h2>Улюблені фільми</h2>
+            <ol>
+                <li><strong>Аутсайдери</strong> — <em>історія створення легендарного спорткара для перемоги над Ferrari у Ле-Мані.</em></li>
+                <li><strong>Месники: Завершення</strong> — <em>епічна фінальна битва супергероїв за порятунок всесвіту.</em></li>
+                <li><strong>Зелена книга</strong> — <em>зворушлива подорож піаніста та його водія півднем США 1960-х років.</em></li>
+            </ol>
+        </section>
+
+    </main>
+
+
+</body>
+</html>
